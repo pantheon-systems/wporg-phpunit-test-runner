@@ -198,11 +198,7 @@ jobs:
       # the cache can only ever hit within a single run — and since all 12 jobs
       # start simultaneously, none is ever around to benefit from another's save.
       # The result was 11 "Cache save failed" messages per run (immutable keys,
-      # one winner) for zero cache hits. Each job authenticates directly instead.
-      #
-      # Pin must be >= v1.2.12: earlier releases reference actions/cache/{restore,save}@v4
-      # by tag inside the composite action, which the repo's "all actions must be pinned
-      # to a full-length commit SHA" policy rejects at "Set up job" — failing every job.
+      # one winner) for zero cache hits.
       - name: Install Terminus
         uses: pantheon-systems/terminus-github-actions@26fc7c754c80fd1c9fe2d6d3ae77528a15033b6f # v1.2.13
         with:
