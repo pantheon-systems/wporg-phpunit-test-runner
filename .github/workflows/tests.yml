@@ -198,10 +198,9 @@ jobs:
       # the cache can only ever hit within a single run — and since all 12 jobs
       # start simultaneously, none is ever around to benefit from another's save.
       # The result was 11 "Cache save failed" messages per run (immutable keys,
-      # one winner) for zero cache hits, plus a Node 20 deprecation warning from
-      # the actions/cache@v4 it pulls in. Each job authenticates directly instead.
+      # one winner) for zero cache hits.
       - name: Install Terminus
-        uses: pantheon-systems/terminus-github-actions@409451ede17f75acac08f42edc823fee6c435057 # v1
+        uses: pantheon-systems/terminus-github-actions@26fc7c754c80fd1c9fe2d6d3ae77528a15033b6f # v1.2.13
         with:
           pantheon-machine-token: ${{ secrets.TERMINUS_MACHINE_TOKEN }}
           disable-cache: 'true'
